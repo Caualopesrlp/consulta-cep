@@ -1,7 +1,7 @@
 <?php
 
+use App\Http\Controllers\CepController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [CepController::class, 'index']);
+Route::get('/consultar-cep', [CepController::class, 'consultar']);
