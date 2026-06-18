@@ -20,13 +20,25 @@
                 name="cep"
                 placeholder="Digite o CEP"
                 value="{{ request('cep') }}"
+                @if(isset($dados) || isset($erro)) readonly @endif
             >
 
-            <button type="submit">
+            <button
+                type="submit"
+                @if(isset($dados) || isset($erro)) disabled @endif
+            >
                 Consultar
             </button>
 
         </form>
+
+        @if ($errors->any())
+            <div class="erro">
+                @foreach ($errors->all() as $error)
+                    <p>{{ $error }}</p>
+                @endforeach
+            </div>
+        @endif
 
         @if(isset($dados))
 

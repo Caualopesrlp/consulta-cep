@@ -26,6 +26,12 @@ class ViaCepService
                 throw new Exception('CEP não encontrado');
             }
 
+            if(!$dados){
+                throw new Exception(
+                    'Resposta Inválida de API'
+                );
+            }
+
             Log::info(
                 'CEP encontrado',
                 [

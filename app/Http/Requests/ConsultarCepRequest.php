@@ -23,14 +23,15 @@ class ConsultarCepRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'cep' => ['required',]
+            'cep' => ['required', 'regex:/^\d{5}-?\d{3}$/']
         ];
     }
 
     public function messages(): array
     {
         return [
-            'cep.required' => 'Informe um CEP'
+            'cep.required' => 'Informe um CEP',
+            'cep.regex' => 'O CEP deve conter exatamente 8 números'
         ];
     }
 }
